@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TanglishTestingBuddyReport",
+  "type": "object",
+  "required": ["metadata", "summary", "findings", "coverage"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["targetUrl", "mode", "language", "reportLevel", "timestamp", "environment"],
+      "properties": {
+        "targetUrl": { "type": "string" },
+        "mode": {
+          "type": "string",
+          "enum": ["smoke", "regression", "security", "accessibility", "mobile", "pr-demo"]
+        },
+        "language": { "type": "string", "enum": ["tanglish", "english"] },
+        "reportLevel": { "type": "string", "enum": ["beginner", "formal"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "environment": {
+          "type": "object",
+          "required": ["os", "browser", "viewport"],
+          "properties": {
+            "os": { "type": "string" },
+            "browser": { "type": "string" },
+            "viewport": { "type": "string" },
+            "playwrightCliVersion": { "type": "string" }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["totalChecks", "passed", "failed", "blocked", "skipped"],
+      "properties": {
+        "totalChecks": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "blocked": { "type": "integer", "minimum": 0 },
+        "skipped": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "classification",
+          "failureCategory",
+          "severity",
+          "priority",
+          "confidence",
+          "stepsToReproduce",
+          "expectedBehavior",
+          "actualBehavior",
+          "evidence"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "classification": { "type": "string", "enum": ["confirmed_bug", "hypothesis"] },
+          "failureCategory": {
+            "type": "string",
+            "enum": ["application_bug", "locator_change", "environment_issue", "accessibility_violation", "security_risk"]
+          },
+          "severity": { "type": "string", "enum": ["Critical", "High", "Medium", "Low"] },
+          "priority": { "type": "string", "enum": ["P0", "P1", "P2", "P3"] },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "wcagReference": { "type": "string" },
+          "stepsToReproduce": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "expectedBehavior": { "type": "string" },
+          "actualBehavior": { "type": "string" },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "screenshotPath": { "type": "string" },
+              "tracePath": { "type": "string" },
+              "consoleErrors": { "type": "array", "items": { "type": "string" } },
+              "networkErrors": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["testedFlows", "untestedFlows"],
+      "properties": {
+        "testedFlows": { "type": "array", "items": { "type": "string" } },
+        "untestedFlows": { "type": "array", "items": { "type": "string" } },
+        "rtm": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["reqId", "summary", "mappedTestIds", "status"],
+            "properties": {
+              "reqId": { "type": "string" },
+              "summary": { "type": "string" },
+              "mappedTestIds": { "type": "array", "items": { "type": "string" } },
+              "status": { "type": "string", "enum": ["Covered", "Partial", "Uncovered"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

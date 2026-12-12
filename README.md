@@ -1,43 +1,104 @@
 # Tanglish Testing Buddy (5-in-1 Autonomous QA Skill)
 
-A friendly, all-in-one AI QA partner for **Google Antigravity** and **Claude Code**. It chats with testers like a helpful teammate in **Tanglish** (Tamil written in English letters), asks clarifying questions when needed, and runs live browser testing using `playwright-cli` across 5 core QA disciplines.
+A friendly, all-in-one AI QA partner for **Google Antigravity** and **Claude Code**. It chats with testers in **Tanglish** (Tamil written in English letters), clarifies requirements when needed, and executes live browser testing using `playwright-cli` across 5 core QA disciplines.
 
-## 5 Built-In Testing Skills
-1. **Manual QA Buddy:** Plain Tanglish step-by-step testing guides for beginners, plus corporate English test case tables (BVA, EP, Decision Tables, State Transition), RTM, API/SQL checks, and Jira bug reports.
-2. **Autonomous Playwright Tester:** Explores live web apps via `playwright-cli`, runs functional and negative checks, writes clean English `.spec.ts` tests, and self-heals until tests pass.
-3. **Cybersecurity & RBAC Auditor:** Checks security headers, exposed tokens/PII, and isolated multi-role IDOR/permission leaks.
-4. **Chaos & Network Failure Tester:** Simulates API 500/429 errors, offline mode, and double-click stress to catch UI crashes before production.
-5. **UI/Mobile Polish & PR Demo Video Recorder:** Audits desktop vs. mobile layouts and dark mode, and records chaptered walkthrough videos with ready-to-paste PR descriptions.
+## Version & Compatibility
+| Component | Supported Versions |
+| --- | --- |
+| Skill Version | `1.1.0` (see [CHANGELOG.md](CHANGELOG.md)) |
+| Google Antigravity | Antigravity IDE / CLI (`.agent/skills` & `~/.gemini/antigravity/skills`) |
+| Claude Code | Any version supporting `~/.claude/skills/<name>/SKILL.md` |
+| Cowork / Shared Agents | `~/.agents/skills/<name>/SKILL.md` |
+| Node.js | `>= 18.0.0` (tested on Node `v22` and `v24`) |
+| `@playwright/cli` | `>= 0.1.19` |
 
-## Quick Install
+## Prerequisites & Supported Platforms
+- **Platforms:** macOS, Linux, Windows (PowerShell via `setup.ps1` or Git Bash via `setup.sh`)
+- **Tools:** `node`, `npx`, and `@playwright/cli` (`npm install -g @playwright/cli`)
+
+## Installation & Upgrade
+
+### macOS / Linux / Git Bash
 ```bash
 git clone https://github.com/sameerkalifulla/tanglish-testing-buddy.git
 cd tanglish-testing-buddy
-chmod +x setup.sh && ./setup.sh
+chmod +x setup.sh
+./setup.sh --dry-run   # preview target paths and prerequisite checks
+./setup.sh             # install to workspace + Antigravity + Claude + Cowork
 ```
 
-## Example Prompts
-- **Friend-First Interactive Start:** `Use tanglish-testing-buddy: Machi enoda pudhu web app test pannanum, help pannu`
-- **Autonomous Live Test:** `Use tanglish-testing-buddy: https://the-internet.herokuapp.com/login test pannu`
-- **Chaos + Security Check:** `Use tanglish-testing-buddy: http://localhost:3000-la API fail aana app crash aaguthaa nu chaos test pannu, koodave security headers check pannu`
-- **PR Demo Video:** `Use tanglish-testing-buddy: http://localhost:3000 flow-a record panni PR demo video and markdown kudu`
+### Windows PowerShell
+```powershell
+git clone https://github.com/sameerkalifulla/tanglish-testing-buddy.git
+cd tanglish-testing-buddy
+.\setup.ps1 -DryRun
+.\setup.ps1
+```
 
-## Repository Structure
+### Installer Flags
+| Bash (`setup.sh`) | PowerShell (`setup.ps1`) | Behavior |
+| --- | --- | --- |
+| `--dry-run` | `-DryRun` | Preview changes without writing or deleting files |
+| `--workspace-only` | `-WorkspaceOnly` | Target only `./.agent/skills/tanglish-testing-buddy` |
+| `--user-only` | `-UserOnly` | Target only global user skill directories |
+| `--force` | `-Force` | Overwrite customized existing installations & clean stale files |
+| `--uninstall` | `-Uninstall` | Remove installed skill directories |
+
+## 5 Built-In Testing Capabilities
+1. **Manual QA & Formal Reporting:** Beginner Tanglish guides or formal English/JSON reports ([report-schema.json](skills/tanglish-testing-buddy/templates/report-schema.json), [bug-report.md](skills/tanglish-testing-buddy/templates/bug-report.md), [rtm-template.md](skills/tanglish-testing-buddy/templates/rtm-template.md)).
+2. **Autonomous Playwright Automation:** Scaffolds Playwright from [templates/](skills/tanglish-testing-buddy/templates/playwright.config.ts) when missing, inspects live DOM, and enforces strict anti-masking self-healing stop conditions.
+3. **Cybersecurity & RBAC Auditor:** Requires explicit authorization before active probes, excludes destructive/state-changing endpoints, uses `.env` (never chat secrets), and runs isolated multi-role IDOR checks.
+4. **Chaos & Network Failure Tester:** Simulates `401/403`, `408`, `429`, `500–504`, malformed JSON, empty payloads, partial outages, offline mode, and double-clicks—then cleans up intercepted routes.
+5. **UI/Mobile, WCAG Accessibility & PR Demo Recorder:** Audits Desktop (`1280x720`) vs Mobile (`390x844`), keyboard/focus/contrast/reflow/reduced-motion with WCAG references, and records chaptered PR demo videos.
+
+## File Ownership & Secret Safety
+- **Generated Tests:** The skill asks whether generated `.spec.ts` files belong in the target app's `tests/` folder or an isolated `./qa-workspace/` folder, and never edits application source code.
+- **Credentials:** Copy [`.env.example`](skills/tanglish-testing-buddy/templates/.env.example) to `.env` for test accounts. Never paste passwords, cookies, or API tokens into chat.
+
+## Example Prompts & Real Outputs
+
+### 1. Passing Smoke Test (Tanglish Mode)
+**Prompt:**
+> `Use tanglish-testing-buddy: http://localhost:3000 login flow smoke test pannu`
+
+**Expected Output:**
 ```text
-tanglish-testing-buddy/
-├── README.md
-├── LICENSE
-├── setup.sh
-└── skills/
-    └── tanglish-testing-buddy/
-        ├── SKILL.md
-        └── references/
-            ├── manual.md
-            ├── automation.md
-            ├── security.md
-            ├── chaos.md
-            └── ui-demo.md
+Login flow live-aa check pannitten machi!
+- Desktop (1280x720) & Mobile (390x844): PASS (no horizontal overflow)
+- Valid login via TEST_USER_EMAIL (.env): PASS (redirected to /dashboard)
+- Console / Network errors: 0
+- Saved spec: tests/login.spec.ts (3/3 passed)
+```
+
+### 2. Discovered Bug (Formal Mode)
+**Prompt:**
+> `Use tanglish-testing-buddy: mode=chaos, report=formal http://localhost:3000 checkout-la 500 error test pannu`
+
+**Expected Output (using `templates/bug-report.md`):**
+```markdown
+## Bug Report: BUG-001 — Checkout crashes to blank screen on HTTP 500
+- **Classification:** confirmed_bug
+- **Failure Category:** application_bug
+- **Severity:** High | **Priority:** P1 | **Confidence Level:** High
+- **Environment:** Windows 11 / Chromium / 1280x720 / http://localhost:3000
+- **Steps to Reproduce:**
+  1. Open `/checkout` and intercept `POST /api/orders` to return `500`.
+  2. Click "Place Order".
+- **Expected Behavior:** Show a friendly retry banner and preserve form data.
+- **Actual Behavior:** Unhandled `TypeError` crashes React tree to a white screen.
+- **Evidence:** `test-results/checkout-500/error.png`, `trace.zip`
+```
+
+## Troubleshooting
+- **`@playwright/cli not detected`:** Run `npm install -g @playwright/cli` and verify with `npx @playwright/cli --version`.
+- **`Customized files detected` during upgrade:** You edited an installed skill file. Pass `--force` (or `-Force` in PowerShell) to replace it with the latest version.
+- **Skill not showing in Antigravity/Claude:** Start a new conversation after running `setup.sh` / `setup.ps1` so global skills reload.
+
+## Validation & CI
+Run the built-in validation suite (frontmatter, JSON schemas, markdown links, and installer smoke tests):
+```bash
+node scripts/validate.mjs
 ```
 
 ## License
-MIT
+[MIT](LICENSE)
