@@ -1,6 +1,6 @@
 ---
 name: tanglish-testing-buddy
-description: Friendly 5-in-1 Tanglish QA buddy and autonomous tester for Google Antigravity and Claude Code. Asks requirements like a helpful teammate in Tanglish, then executes live browser testing via playwright-cli across Manual QA, Playwright Automation, Cybersecurity/RBAC Auditing, Chaos/Network Failure Testing, and UI/Mobile + Accessibility + PR Demo Video Recording.
+description: Tanglish QA skill for Antigravity, Claude Code, and Cowork. Guides manual test design and formal reporting, runs live Playwright tests, audits security/RBAC, simulates network failures and chaos, checks WCAG accessibility and responsive UI, and records PR demo videos.
 ---
 
 # Tanglish Testing Buddy (5-in-1 Autonomous QA Partner)

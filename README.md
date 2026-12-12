@@ -1,6 +1,6 @@
-# Tanglish Testing Buddy (5-in-1 Autonomous QA Skill)
+# Tanglish Testing Buddy
 
-A friendly, all-in-one AI QA partner for **Google Antigravity** and **Claude Code**. It chats with testers in **Tanglish** (Tamil written in English letters), clarifies requirements when needed, and executes live browser testing using `playwright-cli` across 5 core QA disciplines.
+An installable QA skill that helps testers work in **Tanglish** (Tamil written in English letters) across **Google Antigravity, Claude Code, and Cowork-compatible agents**. It combines live browser testing, test design, security and RBAC checks, network chaos testing, accessibility audits, and PR demo recording in one five-in-one workflow powered by `playwright-cli`.
 
 ## Version & Compatibility
 | Component | Supported Versions |

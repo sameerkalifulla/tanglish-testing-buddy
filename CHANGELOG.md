@@ -2,6 +2,11 @@
 
 All notable changes to `tanglish-testing-buddy` are documented in this file.
 
+## [Unreleased]
+### Changed
+- Reworked the repository and skill descriptions to emphasize all five built-in testing capabilities and supported Agent environments.
+- Updated repository discovery metadata for Tanglish QA, Playwright automation, security, accessibility, and chaos testing.
+
 ## [1.1.0] - 2026-12-12
 ### Added
 - Hardened `setup.sh` (macOS/Linux/Git Bash) and `setup.ps1` (Windows PowerShell) with `--dry-run`, `--uninstall`, `--force`, `--workspace-only`, `--user-only`, prerequisite checks, custom-edit protection, and stale-file cleanup.
